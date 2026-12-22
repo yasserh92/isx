@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مؤشرات الربيع وسوق العراق للأوراق المالية</title>
+<style>
+:root{--bg:#10141a;--panel:#19202a;--line:#2a323d;--text:#e8ecf1;--muted:#8d98a6;--up:#5fc08a;--dn:#e0766f;--acc:#4f8cff;--hov:#212935}
+html[data-theme=light]{--bg:#eef1f5;--panel:#fff;--line:#d3d9e1;--text:#1b2330;--muted:#5d6978;--up:#1f9a5a;--dn:#d0453d;--hov:#f2f5f9}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--text);font-family:"Segoe UI",Tahoma,sans-serif;overflow:hidden}
+#app{display:flex;flex-direction:column;height:100%}
+header{display:flex;align-items:center;gap:12px;padding:9px 18px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+header h1{font-size:16.5px;margin:0;font-weight:600}
+#status{color:var(--muted);font-size:12px}.sp{flex:1}
+button,select,input[type=search]{background:var(--panel);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:6px 12px;font:inherit;font-size:13px}
+button{cursor:pointer}button:hover{border-color:#4a5666}button.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.tabs{display:flex;gap:6px}.tabs button{padding:6px 16px;font-weight:600}
+.view{display:none;flex:1;min-height:0;flex-direction:column}.view.on{display:flex}
+label{font-size:13px;color:var(--muted);display:flex;align-items:center;gap:5px;cursor:pointer}
+.up{color:var(--up)}.dn{color:var(--dn)}.mu{color:var(--muted)}
+/* ---- المؤشرات ---- */
+#isub{display:flex;gap:8px;padding:10px 18px 4px;flex-wrap:wrap;align-items:center}
+#isub button{padding:6px 16px}
+#info{margin:6px 18px 0;padding:10px 14px;background:var(--panel);border:1px solid var(--line);border-radius:10px;font-size:13px;line-height:1.75}
+#info h2{margin:0 0 3px;font-size:15px}#info .meta{color:var(--muted);font-size:12px;margin-top:4px}
+.chip{font-size:11px;border:1px solid var(--line);border-radius:10px;padding:1px 9px;color:var(--muted);margin-inline-start:6px}
+#pxw{margin:8px 18px 0;display:none;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+#pxw.open{display:block}
+#v-idx{overflow:auto}#wrap{flex:1 0 380px;position:relative;margin:10px 18px 4px}
+#map{position:absolute;inset:0;direction:ltr;border-radius:12px;overflow:hidden;background:var(--bg)}
+.tile{position:absolute;cursor:pointer;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;color:#fff;border:2px solid var(--bg);text-align:center;transition:filter .15s;text-shadow:0 1px 6px rgba(0,0,0,.35);padding:6px}
+.tile:hover{filter:brightness(1.16)}
+.tl{object-fit:contain;filter:drop-shadow(0 5px 12px rgba(0,0,0,.35));flex:none;width:auto;height:auto}
+.tk{font-weight:800;letter-spacing:1px;opacity:.85;line-height:1}
+.nm{font-weight:600;line-height:1.15;max-width:94%;direction:rtl}.pc{font-weight:800;line-height:1}.ch{font-weight:600;line-height:1;opacity:.95}
+.dv{position:absolute;top:7px;inset-inline-start:7px;font-size:11px;background:rgba(255,255,255,.2);border-radius:9px;padding:2px 8px;text-shadow:none}
+#foot{padding:2px 20px 8px;font-size:12px;color:var(--muted);line-height:1.6}
+/* ---- الجدول ---- */
+#tools{display:flex;gap:10px;align-items:center;padding:10px 18px;flex-wrap:wrap}#cnt{color:var(--muted);font-size:12.5px}
+#tw{flex:1;overflow:auto;margin:0 18px 10px;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:13px;min-width:1100px}
+th{position:sticky;top:0;background:var(--panel);z-index:2;padding:9px 8px;text-align:right;font-weight:600;color:var(--muted);border-bottom:1px solid var(--line);cursor:pointer;white-space:nowrap;user-select:none}
+th:hover{color:var(--text)}th.s{color:var(--acc)}td{padding:7px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+tr.r{cursor:pointer}tr.r:hover td{background:var(--hov)}.n{text-align:left;direction:ltr;font-variant-numeric:tabular-nums}
+.co{display:flex;align-items:center;gap:9px}.bd{width:30px;height:30px;border-radius:7px;background:#fff;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none}
+.bd img{width:86%;height:86%;object-fit:contain}.bd b{font-size:9px;color:#333}.co small{display:block;color:var(--muted);direction:ltr;text-align:right;font-size:11px}
+.pf{border-radius:4px;padding:2px 6px;display:inline-block;min-width:58px;text-align:center}.tag{font-size:11px;color:var(--muted);border:1px solid var(--line);border-radius:10px;padding:1px 8px}
+/* ---- الاستثمار طويل المدى ---- */
+#pk{flex:1;overflow:auto;padding:4px 18px 16px}
+#pkn{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:12.5px;line-height:1.7;color:var(--muted);margin-bottom:12px}
+#pkg{display:grid;grid-template-columns:repeat(auto-fill,minmax(440px,1fr));gap:12px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;position:relative}.card:hover{border-color:var(--acc)}
+.card .top{display:flex;align-items:center;gap:10px}.rk{font-size:22px;font-weight:800;color:var(--muted);min-width:34px}
+.sc{margin-inline-start:auto;text-align:center}.sc b{font-size:22px}.sc small{display:block;color:var(--muted);font-size:10.5px}
+.card ul{margin:8px 0 6px;padding:0 18px 0 0;font-size:12.5px;line-height:1.75}.card li.w{color:#d9a441}
+.mc{display:flex;gap:10px;align-items:flex-end;direction:ltr;margin-top:4px}.mc svg{display:block}.mc .lb{font-size:10.5px;color:var(--muted);direction:rtl}
+.scb{height:5px;border-radius:3px;background:var(--line);margin-top:6px;overflow:hidden}.scb i{display:block;height:100%;background:var(--acc)}
+/* ---- القائمة المنبثقة ---- */
+#ov{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:center;justify-content:center;z-index:10}#ov.open{display:flex}
+#md{background:var(--panel);border:1px solid var(--line);border-radius:12px;width:min(840px,95vw);max-height:93vh;overflow:auto;padding:20px 22px;position:relative}
+#md .x{position:absolute;top:12px;left:12px;padding:2px 10px}.hd{display:flex;gap:14px;align-items:center;margin-bottom:14px}.hd .bd{width:58px;height:58px;border-radius:13px}.hd h2{margin:0;font-size:18px}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:14px}.kp div{background:var(--bg);border-radius:8px;padding:9px 11px}.kp span{display:block;color:var(--muted);font-size:11.5px;margin-bottom:3px}.kp b{font-size:15px}
+.rg{display:flex;gap:5px;flex-wrap:wrap;margin:6px 0}.rg button{padding:3px 10px;font-size:12px}
+.cw{position:relative;direction:ltr}.cw svg{display:block;width:100%}.ct{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:4px 8px;font-size:12px;display:none;white-space:nowrap;top:0}
+.rp{font-size:13px;margin:4px 0 8px;color:var(--muted)}h3{font-size:13px;margin:16px 0 6px;color:var(--muted);font-weight:600}
+.row{display:flex;justify-content:space-between;padding:6px 0;border-bottom:1px solid var(--line);font-size:13px}.row span:first-child{color:var(--muted)}.row span:last-child{unicode-bidi:plaintext}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0 26px}
+.bar{display:flex;align-items:center;gap:8px;font-size:12px;padding:2px 0;direction:ltr}.bar i{display:block;height:9px;border-radius:3px;background:var(--acc)}.bar i.neg{background:var(--dn)}.bar span{min-width:38px;color:var(--muted)}.bar em{font-style:normal;direction:rtl}
+.about{font-size:12.5px;line-height:1.7;color:var(--muted);margin:8px 0}
+@media(max-width:760px){.kp{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}#pkg{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div id="app">
+<header>
+  <h1>سوق العراق للأوراق المالية</h1>
+  <div class="tabs"><button data-v="idx" class="on">مؤشرات الربيع</button><button data-v="tbl">كل الشركات</button><button data-v="pk">استثمار طويل المدى</button></div>
+  <span class="sp"></span><span id="status"></span><button id="themeBtn" onclick="toggleTheme()">الوضع الفاتح</button>
+</header>
+
+<div class="view on" id="v-idx">
+  <div id="isub"></div>
+  <div id="info"></div>
+  <div id="pxw"></div>
+  <div id="wrap"><div id="map"></div></div>
+  <div id="foot"></div>
+</div>
+
+<div class="view" id="v-tbl">
+  <div id="tools">
+    <input type="search" id="q" placeholder="بحث بالاسم أو الرمز…" oninput="renderTable()">
+    <select id="sec" onchange="renderTable()"><option value="">كل القطاعات</option></select>
+    <label><input type="checkbox" id="np" onchange="renderTable()"> إخفاء من لا ربح معروف له</label>
+    <label><input type="checkbox" id="hl" onchange="renderTable()"> إخفاء غير المتداولة</label><span id="cnt"></span>
+  </div>
+  <div id="tw"><table><thead id="th"></thead><tbody id="tb"></tbody></table></div>
+</div>
+
+<div class="view" id="v-pk">
+  <div id="pk"><div id="pkn"></div><div id="tools2" style="display:flex;gap:10px;margin-bottom:12px;align-items:center;flex-wrap:wrap">
+    <label>عدد الشركات <select id="pkN" onchange="renderPicks()"><option>10</option><option selected>15</option><option>25</option><option value="999">الكل</option></select></label>
+    <label><input type="checkbox" id="pkH" checked onchange="renderPicks()"> إخفاء غير المتداولة حالياً</label></div><div id="pkg"></div></div>
+</div>
+</div>
+<div id="ov" onclick="if(event.target.id==='ov')closeM()"><div id="md"></div></div>
+
+<script src="data.js"></script>
+<script>
+const $=id=>document.getElementById(id);
+let ROWS=[],BY={},INDS=[],view='idx',cur=null,rng='since2015',curIdx=null,sortKey='profit',sortDir=1,proxyKey='all',chartMetric='price';
+const fmt=(n,d=2)=>n==null?'—':n.toLocaleString('en-US',{maximumFractionDigits:d});
+const big=n=>{if(n==null)return '—';const a=Math.abs(n),s=n<0?'خسارة ':'';return s+(a>=1e12?(a/1e12).toFixed(2)+' ترليون':a>=1e9?(a/1e9).toFixed(1)+' مليار':(a/1e6).toFixed(0)+' مليون')};
+const pt=v=>v==null?'<span class="mu">—</span>':`<span class="${v>=0?'up':'dn'}">${v>0?'▲ ':v<0?'▼ ':''}${Math.abs(v).toFixed(2)}%</span>`;
+const pc=v=>v==null?'<span class="mu">—</span>':`<span class="pf" style="background:${v>=0?'rgba(95,192,138,':'rgba(224,118,111,'}${Math.min(.34,Math.abs(v)/60+.07)})">${v>0?'+':''}${v.toFixed(1)}%</span>`;
+function setTheme(t){document.documentElement.dataset.theme=t;$('themeBtn').textContent=t==='dark'?'الوضع الفاتح':'الوضع الداكن';try{localStorage.setItem('theme',t)}catch(e){}}
+function toggleTheme(){setTheme(document.documentElement.dataset.theme==='light'?'dark':'light');if(cur)drawChart();if(view==='idx')renderIdx()}
+let _t='dark';try{_t=localStorage.getItem('theme')||'dark'}catch(e){}setTheme(_t);
+const badge=d=>`<div class="bd">${d.logo?`<img src="${d.logo}" onerror="this.outerHTML='<b>${d.ticker}</b>'">`:`<b>${d.ticker}</b>`}</div>`;
+
+/* ---------- ألوان ---------- */
+function h2rgb(h){return[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255)}
+function shade(hex,dl){const[r,g,b]=h2rgb(hex),mx=Math.max(r,g,b),mn=Math.min(r,g,b);let h=0,s=0,l=(mx+mn)/2;
+  if(mx!==mn){const d=mx-mn;s=l>.5?d/(2-mx-mn):d/(mx+mn);h=mx===r?(g-b)/d+(g<b?6:0):mx===g?(b-r)/d+2:(r-g)/d+4;h*=60}
+  return`hsl(${h.toFixed(0)},${(s*100).toFixed(0)}%,${Math.max(8,Math.min(60,(l+dl)*100)).toFixed(0)}%)`}
+const SECC={'مصارف':'#2b4f7a','اتصالات':'#8a2a2e','صناعة':'#2f6b57','فنادق':'#7a5a2a','زراعة':'#4d7a2a','تأمين':'#5a4a86','خدمات':'#3a5f7a','استثمار':'#4a5666'};
+const colorOf=d=>d.color||SECC[d.sector]||'#3b4656';
+
+/* ---------- المؤشرات ---------- */
+function members(ix){
+  const base=ix.members_from?INDS.find(x=>x.code===ix.members_from):ix,list=(base.members||[]).map(m=>({m,d:BY[m.ticker]})).filter(x=>x.d);
+  const raw=list.map(x=>x.m.weight!=null?null:(x.d.mcap||0)*(x.m.float??1)),fixed=list.reduce((a,x)=>a+(x.m.weight||0),0),tot=raw.reduce((a,b)=>a+(b||0),0);
+  list.forEach((x,i)=>x.w=x.m.weight!=null?x.m.weight:(tot?raw[i]/tot*Math.max(0,100-fixed):0));
+  return list;
+}
+function hasDiv(d){const y=+(String((window.ISX_DATA.asof||'').match(/20\d\d/)||new Date().getFullYear()));return(d.actions||[]).some(a=>/توزيع/.test(a[1])&&+(String(a[0]).match(/20\d\d/)||0)>=y-1)}
+function renderIdx(){
+  $('isub').innerHTML=INDS.map(x=>`<button class="${x.code===curIdx?'on':''}" onclick="curIdx='${x.code}';renderIdx()">${x.code}</button>`).join('')+
+    `<span class="mu" style="font-size:12px;margin-inline-start:8px">اضغط على أي مربع لفتح مخطط الشركة التاريخي</span>`;
+  const ix=INDS.find(x=>x.code===curIdx),L=members(ix),tr=ix.type==='total_return',allOff=L.every(x=>x.m.official),sz=ix.size||(ix.members_from?INDS.find(x=>x.code===ix.members_from).size:L.length);
+  $('info').innerHTML=`<h2>${ix.name} <span class="chip">${ix.code}</span><span class="chip">${tr?'عائد إجمالي (يشمل التوزيعات)':'عائد سعري'}</span></h2>${ix.desc}
+   <div class="meta">الأساس: ${ix.base_value} بتاريخ ${ix.base_date} · ${L.length} من ${sz} شركات معروفة · ${allOff?'الأوزان = القيمة السوقية الحالية × نسب التعويم الرسمية (وثيقة الربيع 2 نوفمبر 2025)':'الأوزان تقديرية جزئياً (بعض نسب التعويم غير منشورة)'} ${ix.note?'<br>'+ix.note:''}
+   <br><button style="margin-top:6px;padding:3px 12px;font-size:12px" onclick="togglePx()">مخطط المؤشر التقريبي (من أسعار المكوّنات)</button></div>`;
+  $('pxw').classList.remove('open');
+  const m=$('map'),W=m.clientWidth,H=m.clientHeight;m.innerHTML='';if(!W)return;
+  squarify(L.filter(x=>x.w>0).sort((a,b)=>b.w-a.w).map(x=>({v:x.w,x})),0,0,W,H).forEach(t=>{
+    const d=t.d.d,w=t.d.w,s=Math.min(t.w,t.h),c=colorOf(d),el=document.createElement('div');
+    el.className='tile';el.style.cssText=`left:${t.x}px;top:${t.y}px;width:${t.w}px;height:${t.h}px;background:linear-gradient(150deg,${shade(c,.07)},${shade(c,-.06)})`;
+    const src=(d.logo_mode==='white'&&d.logo_w)?d.logo_w:d.logo;let h='';
+    if(tr&&hasDiv(d)&&s>70)h+=`<div class="dv">توزيع نقدي</div>`;
+    if(s>44){
+      const mw=Math.max(24,t.w*.8),mh=Math.max(20,t.h*(s>120?.42:.55));
+      h+=src?`<img class="tl" src="${src}" style="max-width:${mw}px;max-height:${mh}px;min-height:${Math.min(mh,40)}px" onerror="if(this.getAttribute('src')!=='${d.logo}'){this.src='${d.logo}'}else{this.outerHTML='<div class=tk style=font-size:${Math.max(14,Math.min(s*.22,54))}px>${d.ticker}</div>'}">`
+            :`<div class="tk" style="font-size:${Math.max(14,Math.min(s*.22,54))}px">${d.ticker}</div>`;
+      if(s>66)h+=`<div class="nm" style="font-size:${Math.max(11,Math.min(s*.105,19))}px">${d.name}</div>`;
+      if(s>84)h+=`<div class="pc" style="font-size:${Math.max(12,Math.min(s*.16,38))}px">${w.toFixed(2)}%</div>`;
+      if(s>110&&d.c1!=null)h+=`<div class="ch" style="font-size:${Math.max(11,Math.min(s*.075,16))}px">${d.c1>0?'▲ ':d.c1<0?'▼ ':''}${Math.abs(d.c1).toFixed(2)}%</div>`;
+    }
+    if(d.ink){el.style.color=d.ink;if(d.ink!=='#fff')el.style.textShadow='none'}
+    el.innerHTML=h;el.title=`${d.name} (${d.ticker}) — ${w.toFixed(2)}%`;el.onclick=()=>openM(d.ticker);m.appendChild(el);
+  });
+  $('foot').textContent='الأحجام = الوزن في المؤشر (القيمة السوقية × التعويم الحر). الألوان مستخرجة من لوغو كل شركة ومضبوطة للتناسق.';
+}
+function squarify(items,x,y,w,h){
+  const tot=items.reduce((a,i)=>a+i.v,0),k=w*h/tot,out=[];let row=[];items.forEach(i=>i.a=i.v*k);
+  const sum=r=>r.reduce((a,i)=>a+i.a,0),worst=(r,s)=>{const t=sum(r),mx=Math.max(...r.map(i=>i.a)),mn=Math.min(...r.map(i=>i.a));return Math.max(s*s*mx/(t*t),t*t/(s*s*mn))};
+  const place=r=>{const t=sum(r);if(w>=h){const rw=t/h;let yy=y;r.forEach(i=>{const hh=i.a/rw;out.push({d:i.x,x,y:yy,w:rw,h:hh});yy+=hh});x+=rw;w-=rw}else{const rh=t/w;let xx=x;r.forEach(i=>{const ww=i.a/rh;out.push({d:i.x,x:xx,y,w:ww,h:rh});xx+=ww});y+=rh;h-=rh}};
+  for(const it of items){const s=Math.min(w,h);if(row.length&&worst([...row,it],s)>worst(row,s)){place(row);row=[]}row.push(it)}
+  if(row.length)place(row);return out;
+}
+/* مؤشر تقريبي: عوائد مرجّحة بأوزان اليوم الثابتة من أسعار المكوّنات (بلا إعادة موازنة ولا تعديل زيادات رأس المال) */
+function proxy(L){
+  const S=L.map(x=>({w:x.w/100,m:new Map((x.d.hist||[]).map(r=>[r[0],r[1]])),n:(x.d.hist||[]).length})).filter(s=>s.n>20);
+  if(S.length<Math.ceil(L.length*.6))return null;
+  const dates=[...new Set(S.flatMap(s=>[...s.m.keys()]))].sort(),tw=S.reduce((a,s)=>a+s.w,0);
+  let last=S.map(()=>null),val=1000,started=false,out=[];
+  for(const dt of dates){
+    const c=S.map((s,i)=>s.m.has(dt)?s.m.get(dt):last[i]);
+    if(!started){if(S.reduce((a,s,i)=>a+(c[i]!=null?s.w:0),0)>=.7*tw){started=true;last=c;out.push([dt,val])}continue}
+    let r=0,ws=0;S.forEach((s,i)=>{if(c[i]!=null&&last[i]!=null){r+=s.w*(c[i]/last[i]-1);ws+=s.w}});
+    if(ws>0)val*=1+r/ws;last=c.map((v,i)=>v!=null?v:last[i]);out.push([dt,val]);
+  }
+  return out.length>5?out:null;
+}
+function togglePx(){
+  const box=$('pxw');if(box.classList.contains('open')){box.classList.remove('open');return}
+  const ix=INDS.find(x=>x.code===curIdx),L=members(ix);box.classList.add('open');
+  if(ix.type==='total_return'){box.innerHTML='<div class="mu" style="font-size:13px">لا يمكن تقريب RSISXTR لأن مبالغ التوزيعات النقدية غير متاحة في بيانات المواقع؛ استعمل مخطط RSISX للسعر، وتظهر علامة «توزيع نقدي» على الشركات الموزِّعة.</div>';return}
+  const p=proxy(L);
+  if(!p){box.innerHTML='<div class="mu" style="font-size:13px">لا توجد بيانات تاريخية كافية لمكوّنات هذا المؤشر بعد — شغّل run.bat لاستخراج التاريخ.</div>';return}
+  window._px=p;
+  box.innerHTML=`<div class="mu" style="font-size:12px;margin-bottom:4px">⚠ تقريب تعليمي (أساس 1000 عند بداية البيانات المتاحة) وليس الرقم الرسمي: أوزان اليوم الثابتة، بلا إعادة موازنة ربعية ولا تعديل لزيادات رأس المال.</div>
+   <div class="rg" id="pxr">${chartRanges('px')}</div><div class="rp" id="pxrp"></div><div class="cw" id="pxc"></div>`;
+  drawChart('pxc','pxrp',p,proxyKey);
+}
+function metricButtons(){
+  const hasRS=!!(cur&&cur.rsindex_hist&&cur.rsindex_hist.length>1);
+  return `<button class="${chartMetric==='price'?'on':''}" onclick="setMetric('price')">سعر الإغلاق</button>`+
+    (hasRS?`<button class="${chartMetric==='rsindex'?'on':''}" onclick="setMetric('rsindex')">RSIndex</button>`:'');
+}
+function setMetric(k){chartMetric=k;const el=$('cmode');if(el)el.innerHTML=metricButtons();drawChart()}
+function chartRanges(kind){const lab={'1m':'شهر','3m':'3 أشهر','6m':'6 أشهر','ytd':'منذ بداية السنة','1y':'سنة','3y':'3 سنوات','5y':'5 سنوات','10y':'10 سنوات','since2015':'منذ 2015','all':'الكل'};
+  return Object.keys(lab).map(k=>`<button class="${k===(kind==='px'?proxyKey:rng)?'on':''}" onclick="setR('${kind}','${k}')">${lab[k]}</button>`).join('')}
+function setR(kind,k){if(kind==='px'){proxyKey=k;$('pxr').innerHTML=chartRanges('px');drawChart('pxc','pxrp',window._px,k)}else{rng=k;$('pr').innerHTML=chartRanges('c');drawChart()}}
+
+/* ---------- المخطط (مشترك) ---------- */
+function sliceRange(h,key){
+  if(!h.length||key==='all')return h;let t0;
+  if(key==='since2015')t0='2015-01-01';
+  else{const l=h[h.length-1][0],y=+l.slice(0,4);
+    if(key==='ytd')t0=y+'-01-01';
+    else{const days={'1m':30,'3m':91,'6m':182,'1y':365,'3y':1095,'5y':1826,'10y':3652}[key],dt=new Date(l+'T12:00:00Z');dt.setUTCDate(dt.getUTCDate()-days);t0=dt.toISOString().slice(0,10)}
+  }
+  const i=h.findIndex(r=>r[0]>=t0);return i<0?[]:h.slice(Math.max(0,i-1));
+}
+function drawChart(boxId,rpId,series,key){
+  boxId=boxId||'cw';rpId=rpId||'rp';series=series||(cur?(chartMetric==='rsindex'?(cur.rsindex_hist||[]).map(r=>[r[0],r[1],null]):(cur.hist||[])):[]);key=key||rng;
+  const box=$(boxId);if(!box)return;const h=sliceRange(series,key);
+  if(h.length<2){box.innerHTML='<div class="mu" style="direction:rtl;text-align:center;padding:36px 0;font-size:13px">لا يوجد سجل تاريخي بعد.<br>شغّل run.bat والإنترنت متصل (أو ضع ملف history/…-historical-data.json).</div>';$(rpId).textContent='';return}
+  const showV=['1m','3m','6m','ytd','1y','3y'].includes(key)&&h.some(r=>r[2]>0),VH=showV?34:0;
+  const W=box.clientWidth||760,H=270+VH,L=8,Rr=58,T=10,B=24,ys=h.map(r=>r[1]),mn=Math.min(...ys),mx=Math.max(...ys),pad=(mx-mn)*.06||mx*.05||1,lo=mn-pad,hi=mx+pad,PH=H-T-B-VH;
+  const X=i=>L+i/(h.length-1)*(W-L-Rr),Y=v=>T+(hi-v)/(hi-lo)*PH,chg=(ys[ys.length-1]/ys[0]-1)*100,col=chg>=0?'#5fc08a':'#e0766f',cs=getComputedStyle(document.documentElement),gr=cs.getPropertyValue('--line'),mu=cs.getPropertyValue('--muted');
+  $(rpId).innerHTML=`${chartMetric==='rsindex'?'أداء RSIndex':'أداء سعر الإغلاق'} (${h[0][0]} → ${h[h.length-1][0]}): ${pt(chg)} · أعلى ${fmt(mx)} · أدنى ${fmt(mn)}`;
+  let g='';for(let k=0;k<=4;k++){const v=lo+(hi-lo)*k/4,y=Y(v);g+=`<line x1="${L}" x2="${W-Rr}" y1="${y}" y2="${y}" stroke="${gr}"/><text x="${W-Rr+6}" y="${y+4}" fill="${mu}" font-size="11">${fmt(v,v<10?3:v<1000?2:0)}</text>`}
+  [0,Math.floor(h.length/3),Math.floor(h.length*2/3),h.length-1].forEach((i,k)=>g+=`<text x="${X(i)}" y="${H-6}" fill="${mu}" font-size="11" text-anchor="${k===0?'start':k===3?'end':'middle'}">${h[i][0]}</text>`);
+  if(showV){const vm=Math.max(...h.map(r=>r[2]||0))||1,bw=Math.max(1,(W-L-Rr)/h.length*.8);h.forEach((r,i)=>{const bh=(r[2]||0)/vm*(VH-4);g+=`<rect x="${X(i)-bw/2}" y="${H-B-bh}" width="${bw}" height="${bh}" fill="${mu}" opacity=".45"/>`})}
+  const pts=h.map((r,i)=>X(i).toFixed(1)+','+Y(r[1]).toFixed(1)).join(' ');
+  box.innerHTML=`<svg viewBox="0 0 ${W} ${H}" height="${H}">${g}<polygon points="${X(0)},${T+PH} ${pts} ${X(h.length-1)},${T+PH}" fill="${col}" opacity=".13"/><polyline points="${pts}" fill="none" stroke="${col}" stroke-width="1.8" stroke-linejoin="round"/><line class="cl" y1="${T}" y2="${T+PH}" stroke="${mu}" stroke-dasharray="3" opacity="0"/><circle class="cd" r="4" fill="${col}" opacity="0"/></svg><div class="ct"></div>`;
+  const svg=box.firstChild,cl=svg.querySelector('.cl'),cd=svg.querySelector('.cd'),tip=box.querySelector('.ct');
+  svg.onmousemove=e=>{const b=svg.getBoundingClientRect(),px=(e.clientX-b.left)/b.width*W,i=Math.max(0,Math.min(h.length-1,Math.round((px-L)/(W-L-Rr)*(h.length-1)))),r=h[i];
+    cl.setAttribute('x1',X(i));cl.setAttribute('x2',X(i));cl.setAttribute('opacity',1);cd.setAttribute('cx',X(i));cd.setAttribute('cy',Y(r[1]));cd.setAttribute('opacity',1);
+    tip.style.display='block';tip.innerHTML=`${r[0]} · <b>${fmt(r[1],3)}</b>${r[2]!=null&&showV?' · حجم '+fmt(r[2],0):''}`;tip.style.left=Math.min(b.width-170,Math.max(0,X(i)/W*b.width-60))+'px'};
+  svg.onmouseleave=()=>{cl.setAttribute('opacity',0);cd.setAttribute('opacity',0);tip.style.display='none'};
+}
+window.addEventListener('resize',()=>{if(cur)drawChart();if(view==='idx')renderIdx()});
+
+/* ---------- القائمة المنبثقة ---------- */
+function openM(tk){
+  chartMetric='price';cur=BY[tk];const d=cur,x=d.det||{},st=d.stats||{};
+  const R=(l,v)=>v==null||v===''?'':`<div class="row"><span>${l}</span><span>${v}</span></div>`,pr=d.profits||[],mx=Math.max(1,...pr.map(p=>Math.abs(p[1])));
+  const L=bdi=>`<bdi dir="ltr">${bdi}</bdi>`;
+  $('md').innerHTML=`<button class="x" onclick="closeM()">✕</button>
+  <div class="hd">${badge(d)}<div><h2>${d.name}</h2><span class="mu" style="direction:ltr;display:inline-block">${d.ticker}</span> <span class="tag">${d.sector||''}</span></div></div>
+  <div class="kp"><div><span>آخر سعر (دينار)</span><b>${fmt(d.price)}</b></div><div><span>التغير اليومي</span><b>${d.traded?pt(d.c1):'<small class="mu">'+(d.note||'غير متداولة')+'</small>'}</b></div>
+   <div><span>صافي الربح ${d.profit_year||''}</span><b class="${d.profit<0?'dn':''}">${big(d.profit)}</b></div><div><span>القيمة السوقية</span><b>${big(d.mcap)}</b></div></div>
+  <div class="rg" id="cmode">${metricButtons()}</div><div class="rg" id="pr">${chartRanges('c')}</div><div class="rp" id="rp"></div><div class="cw" id="cw"></div>
+  <div class="two"><div><h3>صافي الربح السنوي</h3>${pr.length?pr.slice().reverse().map(([y,v])=>`<div class="bar"><span>${y}</span><i class="${v<0?'neg':''}" style="width:${Math.abs(v)/mx*150}px"></i><em>${big(v)}</em></div>`).join(''):'<div class="mu" style="font-size:12.5px">غير متوفر بعد — شغّل run.bat.</div>'}
+    ${(x.holders||[]).length?'<h3>كبار المساهمين</h3>'+x.holders.map(([n,p])=>`<div class="bar"><span>${p}%</span><i style="width:${Math.min(100,+p)*1.5}px"></i><em>${n}</em></div>`).join(''):''}</div>
+  <div><h3>الأداء التاريخي</h3>${R('عائد سنوي مركب (5 س / 3 س)',st.cagr5!=null||st.cagr3!=null?L(fmt(st.cagr5,1)+'% / '+fmt(st.cagr3,1)+'%'):null)}${R('أقصى هبوط تاريخي',st.maxdd!=null?L(fmt(st.maxdd,1)+'%'):null)}${R('التذبذب السنوي',st.vol!=null?L(fmt(st.vol,1)+'%'):null)}${R('سنوات رابحة',st.up_years!=null?Math.round(st.up_years*(st.n_years||0))+' من '+st.n_years:null)}
+   <h3>بيانات إضافية</h3>${R('أعلى / أدنى 52 أسبوع',x.hi52!=null?L(fmt(x.hi52)+' / '+fmt(x.lo52)):null)}${R('مكرر الربحية',x.pe?x.pe+'×':null)}${R('ربحية السهم',x.eps)}${R('ملكية الأجانب',x.foreign_pct?x.foreign_pct+'%':null)}${R('المقر',x.hq)}${R('تأسست',x.founded)}${R('المساهم الاستراتيجي',x.strategic)}${R('ISIN',x.isin)}${R('تغطية سجل السعر',d.history_meta?`${d.history_meta.start} — ${d.history_meta.end} (${d.history_meta.records} نقطة)` : null)}${R('مدى RSIndex',d.history_meta&&d.history_meta.rsindex_start?`${d.history_meta.rsindex_start} — ${d.history_meta.rsindex_end} (${d.history_meta.rsindex_records} نقطة)`:null)}</div></div>
+  ${x.about?`<div class="about">${x.about}</div>`:''}${(d.actions||[]).length?'<h3>إجراءات الشركة</h3>'+d.actions.map(a=>`<div class="row"><span>${a[0]}</span><span>${a[1]}</span></div>`).join(''):''}`;
+  $('ov').classList.add('open');drawChart();
+}
+function closeM(){$('ov').classList.remove('open');cur=null}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeM()});
+
+/* ---------- الجدول ---------- */
+const COLS=[['#',null],['الشركة','name'],['القطاع','sector'],['صافي الربح (آخر سنة)','profit'],['السنة','profit_year'],['نمو الربح','growth'],['السعر','price'],['1 شهر','m1'],['3 أشهر','m3'],['6 أشهر','m6'],['منذ بداية السنة','ytd'],['سنة','y1'],['3 سنوات','y3'],['5 سنوات','y5'],['كامل التاريخ','all'],['القيمة السوقية','mcap']];
+const val=(d,k)=>['m1','m3','m6','ytd','y1','y3','y5','all'].includes(k)?(d.perf||{})[k]:d[k];
+function renderTable(){
+  $('th').innerHTML='<tr>'+COLS.map(([t,k])=>`<th class="${k===sortKey?'s':''}" ${k?`onclick="sortBy('${k}')"`:''}>${t}${k===sortKey?(sortDir>0?' ▲':' ▼'):''}</th>`).join('')+'</tr>';
+  const q=$('q').value.trim().toLowerCase(),sec=$('sec').value,np=$('np').checked,hl=$('hl').checked;
+  const r=ROWS.filter(d=>(!q||d.name.toLowerCase().includes(q)||d.ticker.toLowerCase().includes(q))&&(!sec||d.sector===sec)&&(!np||d.profit!=null)&&(!hl||d.traded));
+  const S=k=>k==='name'||k==='sector';
+  r.sort((a,b)=>{const x=S(sortKey)?a[sortKey]:val(a,sortKey),y=S(sortKey)?b[sortKey]:val(b,sortKey);if(x==null&&y==null)return 0;if(x==null)return 1;if(y==null)return -1;return(typeof x==='string'?x.localeCompare(y,'ar'):x-y)*sortDir});
+  $('tb').innerHTML=r.map((d,i)=>`<tr class="r" onclick="openM('${d.ticker}')"><td class="mu">${i+1}</td><td><div class="co">${badge(d)}<div>${d.name}<small>${d.ticker}</small></div></div></td><td><span class="tag">${d.sector||'—'}</span></td>
+   <td class="n ${d.profit<0?'dn':''}">${d.profit==null?'<span class="mu">—</span>':big(d.profit)}</td><td class="n mu">${d.profit_year||''}</td><td class="n">${pt(d.growth)}</td><td class="n">${fmt(d.price)}</td>
+   ${['m1','m3','m6','ytd','y1','y3','y5'].map(k=>`<td class="n">${pc((d.perf||{})[k])}</td>`).join('')}<td class="n">${big(d.mcap)}</td></tr>`).join('');
+  $('cnt').textContent=`${r.length} من ${ROWS.length} شركة`;
+}
+function sortBy(k){if(sortKey===k)sortDir*=-1;else{sortKey=k;sortDir=(k==='name'||k==='sector'||k==='profit'||k==='profit_year')?1:-1}renderTable()}
+
+/* ---------- استثمار طويل المدى: محلل يعيد الحساب تلقائياً من data.js عند كل تحميل ---------- */
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+function divYears(d){return new Set((d.actions||[]).filter(a=>/توزيع/.test(a[1])).map(a=>(String(a[0]).match(/20\d\d/)||[])[0]).filter(Boolean)).size}
+/* آخر 5 سنوات فقط، والقفزات اليومية فوق 20% (زيادة رأس مال أو خطأ بيانات) لا تُحسب عائداً */
+function cleanSeries(h){
+  if(!h||h.length<2)return null;
+  const end=new Date(h[h.length-1][0]),from=new Date(end);from.setFullYear(end.getFullYear()-5);
+  const w=h.filter(r=>new Date(r[0])>=from&&r[1]>0);if(w.length<2)return null;
+  let v=1,peak=1,dd=0,jumps=0;const rets=[],idx=[1];
+  for(let i=1;i<w.length;i++){let q=w[i][1]/w[i-1][1];if(q>1.2||q<.8){jumps++;q=1}v*=q;idx.push(v);rets.push(Math.log(q));peak=Math.max(peak,v);dd=Math.min(dd,v/peak-1)}
+  const years=(end-new Date(w[0][0]))/31557600000,m=rets.reduce((a,b)=>a+b,0)/rets.length;
+  const vol=Math.sqrt(rets.reduce((a,b)=>a+(b-m)**2,0)/rets.length*240);
+  let up=0,all=0;for(let i=240;i<idx.length;i+=20){all++;if(idx[i]>idx[i-240])up++}
+  const ya=new Date(end);ya.setFullYear(end.getFullYear()-1);
+  const last=w.filter(r=>new Date(r[0])>ya),vals=last.map(r=>(r[2]||0)*r[1]).sort((a,b)=>a-b);
+  return{years,cagr:years>0?Math.pow(v,1/years)-1:0,dd,vol,jumps,up:all?up/all:null,days:last.length,value:vals[Math.floor(vals.length/2)]||0};
+}
+const WT={cons:26,grow:18,val:22,ret:10,risk:10,liq:14};
+const WN={cons:'انتظام الأرباح',grow:'نمو الأرباح',val:'التقييم',ret:'أداء السعر',risk:'الثبات',liq:'السيولة'};
+function scoreLT(d){
+  const pr=d.profits||[],n=pr.length,c=cleanSeries((d.hist||[]).filter(r=>r[0]>=(d.rel_from||''))),newest=Math.max(...ROWS.map(r=>r.profit_year||0));
+  const no=why=>({ok:false,why});
+  if(n<3)return no('أرباح أقل من 3 سنوات');
+  const last=pr[n-1];
+  if(last[1]<=0)return no('خاسرة في آخر سنة معلنة');
+  if(last[0]<newest-1)return no('بياناتها المالية قديمة (آخرها '+last[0]+')');
+  if(!c||c.years<2)return no('تاريخ سعري أقل من سنتين');
+  if(c.days<72)return no('تداولها ضعيف جداً في آخر سنة');
+  if(c.jumps>15)return no('سجل سعري مضطرب لا يعتمد عليه');
+  const pos=pr.filter(p=>p[1]>0).length;let ups=0;for(let i=1;i<n;i++)if(pr[i][1]>pr[i-1][1])ups++;
+  const base=pr.slice(-5).find(p=>p[1]>0),g=base&&last[0]>base[0]?Math.pow(last[1]/base[1],1/(last[0]-base[0]))-1:null;
+  const pe=d.mcap>0?d.mcap/last[1]:parseFloat((d.det||{}).pe)||null;
+  const F={cons:.7*pos/n+.3*ups/(n-1),grow:g==null?0:clamp((g+.05)/.25,0,1),val:pe>0?clamp((22-pe)/16,0,1):0,
+    ret:.6*clamp(c.cagr/.25,0,1)+.4*(c.up??0),risk:.6*clamp(1+c.dd/.7,0,1)+.4*clamp(1-(c.vol-.2)/.5,0,1),
+    liq:.5*clamp(c.days/220,0,1)+.5*clamp((Math.log10(c.value+1)-7)/2,0,1)};
+  let score=Object.keys(WT).reduce((a,k)=>a+WT[k]*F[k],0);
+  if(n<5)score*=.95; if(c.years<4)score*=.95;
+  const txt={cons:`ربحت في ${pos} من ${n} سنوات، وارتفع ربحها في ${ups} من ${n-1}`,
+    grow:g==null?'':`نمو أرباح مركب ${(g*100).toFixed(1)}% سنوياً (${base[0]}–${last[0]})`,
+    val:pe?`مكرر ربحية ${pe.toFixed(1)} (أقل = أرخص)`:'',ret:`عائد سعري مركب ${(c.cagr*100).toFixed(1)}% سنوياً على ${c.years.toFixed(1)} سنة`,
+    risk:`أقصى هبوط ${(c.dd*100).toFixed(0)}% وتذبذب ${(c.vol*100).toFixed(0)}%`,
+    liq:`تداولت ${c.days} جلسة في آخر سنة، بوسيط ${big(c.value)} للجلسة`};
+  const why=Object.keys(WT).filter(k=>F[k]>=.6&&txt[k]).sort((a,b)=>WT[b]*F[b]-WT[a]*F[a]).slice(0,4).map(k=>`${WN[k]}: ${txt[k]}`);
+  const warn=Object.keys(WT).filter(k=>F[k]<.35&&txt[k]).map(k=>`${WN[k]} ضعيف: ${txt[k]}`);
+  if(g!=null&&g>.6)warn.push('نمو استثنائي قد لا يتكرر');
+  if(c.jumps)warn.push(`استُبعدت ${c.jumps} قفزة سعرية غير طبيعية`);
+  return{ok:true,score,F,why,warn};
+}
+function spark(h,w,ht){
+  if(!h||h.length<3)return`<svg width="${w}" height="${ht}"><text x="4" y="${ht/2}" fill="#888" font-size="11">لا سجل</text></svg>`;
+  const ys=h.map(r=>r[1]),mn=Math.min(...ys),mx=Math.max(...ys),X=i=>i/(h.length-1)*w,Y=v=>ht-3-(v-mn)/((mx-mn)||1)*(ht-8),up=ys[ys.length-1]>=ys[0],c=up?'#5fc08a':'#e0766f';
+  const p=h.map((r,i)=>X(i).toFixed(1)+','+Y(r[1]).toFixed(1)).join(' ');
+  return`<svg width="${w}" height="${ht}"><polygon points="0,${ht} ${p} ${w},${ht}" fill="${c}" opacity=".15"/><polyline points="${p}" fill="none" stroke="${c}" stroke-width="1.6"/></svg>`;
+}
+function profBars(pr,w,ht){
+  if(!pr.length)return'';const mx=Math.max(...pr.map(p=>Math.abs(p[1])))||1,bw=w/pr.length-4;
+  return`<svg width="${w}" height="${ht}">${pr.map((p,i)=>{const bh=Math.max(2,Math.abs(p[1])/mx*(ht-12));return`<rect x="${i*(bw+4)}" y="${ht-12-bh}" width="${bw}" height="${bh}" rx="2" fill="${p[1]<0?'#e0766f':'#4f8cff'}"/><text x="${i*(bw+4)+bw/2}" y="${ht-1}" font-size="9" fill="#888" text-anchor="middle">${String(p[0]).slice(2)}</text>`}).join('')}</svg>`;
+}
+function renderPicks(){
+  const N=+$('pkN').value,hide=$('pkH').checked;
+  const all=ROWS.map(d=>({d,s:scoreLT(d)})),ok=all.filter(x=>x.s.ok&&(!hide||x.d.traded)).sort((a,b)=>b.s.score-a.s.score||(b.d.mcap||0)-(a.d.mcap||0));
+  const out=all.filter(x=>!x.s.ok),top={};ok.slice(0,10).forEach(x=>top[x.d.sector]=(top[x.d.sector]||0)+1);
+  const big1=Object.entries(top).sort((a,b)=>b[1]-a[1])[0];
+  $('pkn').innerHTML=`<b>كيف يُرتَّب؟</b> ${Object.keys(WT).map(k=>WN[k]+' ('+WT[k]+')').join(' · ')}. يعاد الحساب مع كل تحديث للبيانات.
+   ${big1&&big1[1]>=5?`<br>⚠ ${big1[1]} من أول 10 في قطاع «${big1[0]}»، فلا تركّز أموالك فيه.`:''}
+   <br><b>تنبيه:</b> ترتيب آلي بقواعد ثابتة، لم يُختبر على الماضي ولا يضمن نجاحاً. لا يشمل توزيعات الأرباح (غير متوفرة في البيانات) ولا الديون والميزانية العمومية وجودة الإدارة، فراجع التقارير السنوية قبل الشراء.`;
+  $('pkg').innerHTML=ok.slice(0,N).map((x,i)=>{const d=x.d,s=x.s;return`<div class="card" onclick="openM('${d.ticker}')">
+   <div class="top"><div class="rk">${i+1}</div>${badge(d)}<div><b>${d.name}</b><div class="mu" style="font-size:11.5px;direction:ltr;text-align:right">${d.ticker} · ${d.sector||''}</div></div><div class="sc"><b>${s.score.toFixed(0)}</b><small>من 100</small></div></div>
+   <div class="scb"><i style="width:${s.score}%"></i></div>
+   <ul>${s.why.map(t=>`<li>${t}</li>`).join('')}${s.warn.map(t=>`<li class="w">⚠ ${t}</li>`).join('')}</ul>
+   <div class="mc"><div>${spark(d.hist.filter(r=>r[0]>=(d.rel_from||'')),250,70)}<div class="lb">السجل السعري الموثوق</div></div><div>${profBars(d.profits||[],170,70)}<div class="lb">صافي الربح السنوي</div></div></div></div>`}).join('')
+   +`<details style="grid-column:1/-1"><summary>شركات مستبعدة من الترتيب (${out.length}) وسبب الاستبعاد</summary>${out.map(x=>`<div class="mu">${x.d.name} (${x.d.ticker}): ${x.s.why}</div>`).join('')}</details>`;
+}
+
+/* ---------- تشغيل ---------- */
+document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{view=b.dataset.v;document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('on',x===b));
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+view));if(view==='idx')renderIdx();if(view==='tbl')renderTable();if(view==='pk')renderPicks()});
+(function init(){
+  const D=window.ISX_DATA;if(!D||!D.rows){document.body.innerHTML='<p style="padding:30px">لا توجد بيانات — شغّل run.bat</p>';return}
+  ROWS=D.rows;ROWS.forEach(r=>BY[r.ticker]=r);INDS=D.indices||[];curIdx=(INDS[0]||{}).code;
+  [...new Set(ROWS.map(r=>r.sector).filter(Boolean))].sort().forEach(s=>$('sec').insertAdjacentHTML('beforeend',`<option>${s}</option>`));
+  $('status').textContent=`جلسة ${D.asof||'—'} · تحديث الملفات ${D.updated||'—'}`;
+  renderIdx();
+})();
+
+/* ---------- متابعة التحديث الجاري في الخلفية (run.bat يفتح البرنامج فوراً ثم يحدّث) ---------- */
+(function watch(){
+  const el=$('status'),orig=el.textContent,base=(window.ISX_DATA||{}).updated;let tries=0;
+  function poll(){
+    if(++tries>1800)return;
+    const s=document.createElement('script');s.src='status.js?'+Date.now();
+    s.onload=()=>{s.remove();const st=window.ISX_STATUS||{};
+      if(st.state==='running'&&Date.now()-(st.ts||0)<600000){el.textContent='⟳ جارٍ تحديث البيانات في الخلفية'+(st.msg?' '+st.msg:'');setTimeout(poll,2000)}
+      else if(st.state==='done'&&st.updated&&st.updated!==base){el.innerHTML='<button onclick="location.reload()">✓ تم التحديث — اضغط لإعادة التحميل</button>'}
+      else el.textContent=orig};
+    s.onerror=()=>{s.remove();el.textContent=orig};
+    document.head.appendChild(s)}
+  poll()
+})();
+</script>
+</body>
+</html>

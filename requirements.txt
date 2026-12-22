@@ -1,0 +1,1 @@
+requests>=2.31,<3\npillow>=10,<13\nnumpy>=1.26,<3\nopencv-contrib-python-headless>=4.9,<5\nplaywright>=1.48,<2\n
