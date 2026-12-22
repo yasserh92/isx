@@ -1,1 +1,6 @@
-requests>=2.31,<3\npillow>=10,<13\nnumpy>=1.26,<3\nopencv-contrib-python-headless>=4.9,<5\nplaywright>=1.48,<2\n
+
+requests>=2.31,<3
+pillow>=10,<13
+numpy>=1.26,<3
+opencv-contrib-python-headless>=4.9,<5
+playwright>=1.48,<2
