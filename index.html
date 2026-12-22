@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>مؤشرات الربيع وسوق العراق للأوراق المالية</title>
 <style>
 :root{--bg:#10141a;--panel:#19202a;--line:#2a323d;--text:#e8ecf1;--muted:#8d98a6;--up:#5fc08a;--dn:#e0766f;--acc:#4f8cff;--hov:#212935}
@@ -69,6 +69,115 @@ tr.r{cursor:pointer}tr.r:hover td{background:var(--hov)}.n{text-align:left;direc
 .bar{display:flex;align-items:center;gap:8px;font-size:12px;padding:2px 0;direction:ltr}.bar i{display:block;height:9px;border-radius:3px;background:var(--acc)}.bar i.neg{background:var(--dn)}.bar span{min-width:38px;color:var(--muted)}.bar em{font-style:normal;direction:rtl}
 .about{font-size:12.5px;line-height:1.7;color:var(--muted);margin:8px 0}
 @media(max-width:760px){.kp{grid-template-columns:1fr 1fr}.two{grid-template-columns:1fr}#pkg{grid-template-columns:1fr}}
+
+/* ==================== تحسينات الشاشات الصغيرة ==================== */
+@media (max-width:760px){
+  html,body{height:100%;min-height:100%;overflow:hidden;overscroll-behavior:none}
+  #app{height:100vh;height:100dvh;min-height:0}
+  header{
+    display:grid;grid-template-columns:minmax(0,1fr) auto;
+    grid-template-areas:"title theme" "tabs tabs" "status status";
+    align-items:center;gap:8px;padding:10px 12px;
+    padding-top:max(10px,env(safe-area-inset-top));
+  }
+  header h1{grid-area:title;min-width:0;font-size:15px;line-height:1.35}
+  header .tabs{grid-area:tabs;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%;gap:5px;min-width:0}
+  header .tabs button{min-width:0;padding:8px 3px;min-height:40px;font-size:11.5px;line-height:1.3;white-space:normal}
+  header .sp{display:none}
+  #status{grid-area:status;min-width:0;font-size:10.5px;line-height:1.4;overflow-wrap:anywhere}
+  #themeBtn{grid-area:theme;justify-self:end;min-height:38px;padding:7px 9px;font-size:11px;white-space:nowrap}
+
+  .view{min-height:0;min-width:0}
+  #v-idx{overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+  #isub{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;white-space:nowrap;padding:9px 10px 5px;gap:6px;scrollbar-width:thin;-webkit-overflow-scrolling:touch}
+  #isub button{flex:0 0 auto;min-height:38px;padding:7px 13px;font-size:12px}
+  #isub>.mu{display:none}
+  #info{margin:5px 10px 0;padding:9px 11px;font-size:12px;line-height:1.7}
+  #info h2{font-size:14px;line-height:1.5}
+  #info .meta{font-size:11px;line-height:1.65;overflow-wrap:anywhere}
+  #info .meta button{min-height:34px}
+  #pxw{margin:7px 10px 0;padding:8px 10px;overflow-wrap:anywhere}
+  #wrap{flex:0 0 clamp(245px,42dvh,430px);min-height:245px;margin:8px 8px 4px}
+  #map{border-radius:9px}
+  .tile{padding:3px;gap:3px;border-width:1px}
+  .tl{max-width:90%;}
+  .nm{max-width:98%;overflow:hidden;text-overflow:ellipsis}
+  #foot{padding:4px 12px calc(10px + env(safe-area-inset-bottom));font-size:10.5px}
+
+  #v-tbl{min-width:0;overflow:hidden}
+  #tools{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;padding:9px 10px;align-items:center}
+  #q{grid-column:1/-1;width:100%;min-width:0;min-height:40px}
+  #sec{width:100%;min-width:0;min-height:40px}
+  #tools label{min-width:0;font-size:11.5px;line-height:1.45;align-items:flex-start;overflow-wrap:anywhere}
+  #tools label input{flex:0 0 auto;margin-top:2px}
+  #cnt{grid-column:1/-1;font-size:11px}
+  #tw{min-width:0;margin:0 8px 8px;overflow:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;touch-action:pan-x pan-y}
+  #tw table{min-width:980px;font-size:12px}
+  #tw th{padding:9px 7px}
+  #tw td{padding:7px}
+
+  #v-pk{min-width:0;overflow:hidden}
+  #pk{min-width:0;overflow-y:auto;overflow-x:hidden;padding:5px 10px calc(14px + env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+  #pkn{padding:10px 11px;font-size:12px;line-height:1.7;overflow-wrap:anywhere}
+  #tools2{gap:8px!important;align-items:flex-start!important}
+  #tools2 label{font-size:11.5px;line-height:1.5;flex-wrap:wrap}
+  #tools2 select{min-height:38px}
+  #pkg{grid-template-columns:minmax(0,1fr);gap:9px;min-width:0}
+  .card{min-width:0;padding:10px 11px;overflow:hidden}
+  .card .top{gap:7px;min-width:0}
+  .card .top>div:nth-child(3){min-width:0;overflow-wrap:anywhere}
+  .rk{font-size:18px;min-width:25px}
+  .sc b{font-size:19px}
+  .card ul{font-size:11.5px;padding-right:17px;overflow-wrap:anywhere}
+  .mc{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:7px;align-items:end;min-width:0}
+  .mc>div{min-width:0;width:100%;overflow:hidden}
+  .mc svg{max-width:100%;height:auto}
+
+  #ov{align-items:flex-start;justify-content:center;overflow-y:auto;overflow-x:hidden;padding: max(7px,env(safe-area-inset-top)) 0 max(7px,env(safe-area-inset-bottom));-webkit-overflow-scrolling:touch}
+  #md{width:calc(100% - 12px);max-width:none;max-height:calc(100dvh - 14px - env(safe-area-inset-top) - env(safe-area-inset-bottom));margin:auto 6px;border-radius:13px;padding:17px 12px calc(18px + env(safe-area-inset-bottom));overflow-x:hidden;overflow-y:auto;overscroll-behavior:contain}
+  #md .x{position:sticky;float:left;top:0;left:auto;z-index:3;margin:-5px -3px 4px 0;min-width:36px;min-height:36px}
+  .hd{gap:9px;align-items:center;min-width:0;flex-wrap:wrap;margin-bottom:10px;padding-left:28px}
+  .hd .bd{width:46px;height:46px;flex:0 0 46px}
+  .hd>div:last-child{min-width:0;flex:1;overflow-wrap:anywhere}
+  .hd h2{font-size:16px;overflow-wrap:anywhere}
+  .kp{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px;margin-bottom:10px}
+  .kp div{min-width:0;padding:8px}
+  .kp span{font-size:10.5px;line-height:1.4}
+  .kp b{font-size:13px;overflow-wrap:anywhere}
+  .rg{gap:5px;margin:6px 0;overflow-x:auto;max-width:100%;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+  .rg button{flex:0 0 auto;min-height:34px;padding:6px 9px;font-size:11px}
+  .rp{font-size:11.5px;line-height:1.6;overflow-wrap:anywhere}
+  .cw{width:100%;min-width:0;overflow:hidden}
+  .cw svg{width:100%;height:auto;max-width:100%}
+  .ct{max-width:150px;white-space:normal;font-size:10.5px;z-index:2}
+  .two{grid-template-columns:minmax(0,1fr);gap:8px}
+  .row{gap:10px;align-items:flex-start;font-size:12px;overflow-wrap:anywhere}
+  .row span:first-child{flex:0 0 42%;}
+  .row span:last-child{min-width:0;max-width:58%;text-align:left;overflow-wrap:anywhere}
+  .bar{gap:6px;flex-wrap:wrap;font-size:11px;min-width:0}
+  .bar span{min-width:34px}
+  .bar em{min-width:0;overflow-wrap:anywhere}
+  .about{font-size:12px;overflow-wrap:anywhere}
+  button,select,input[type=search]{font-size:13px}
+  button{touch-action:manipulation}
+}
+@media (max-width:390px){
+  header{padding-left:9px;padding-right:9px;gap:7px}
+  header h1{font-size:14px}
+  header .tabs{gap:4px}
+  header .tabs button{font-size:10.5px;padding:7px 2px}
+  #wrap{flex-basis:38dvh;min-height:225px}
+  #tools{grid-template-columns:minmax(0,1fr)}
+  #q,#sec,#cnt{grid-column:1}
+  #tools label{grid-column:1}
+  .mc{grid-template-columns:minmax(0,1fr) minmax(0,.9fr)}
+  #md{width:calc(100% - 8px);margin-left:4px;margin-right:4px;padding-left:10px;padding-right:10px}
+}
+@media (max-height:620px) and (max-width:760px){
+  #wrap{flex-basis:300px;min-height:220px}
+  #info .meta{line-height:1.5}
+}
+
 </style>
 </head>
 <body>
@@ -231,6 +340,8 @@ function drawChart(boxId,rpId,series,key){
     cl.setAttribute('x1',X(i));cl.setAttribute('x2',X(i));cl.setAttribute('opacity',1);cd.setAttribute('cx',X(i));cd.setAttribute('cy',Y(r[1]));cd.setAttribute('opacity',1);
     tip.style.display='block';tip.innerHTML=`${r[0]} · <b>${fmt(r[1],3)}</b>${r[2]!=null&&showV?' · حجم '+fmt(r[2],0):''}`;tip.style.left=Math.min(b.width-170,Math.max(0,X(i)/W*b.width-60))+'px'};
   svg.onmouseleave=()=>{cl.setAttribute('opacity',0);cd.setAttribute('opacity',0);tip.style.display='none'};
+  // Pointer events also support touch and stylus interaction on mobile devices.
+  svg.onpointermove=svg.onmousemove;svg.onpointerleave=svg.onmouseleave;
 }
 window.addEventListener('resize',()=>{if(cur)drawChart();if(view==='idx')renderIdx()});
 
